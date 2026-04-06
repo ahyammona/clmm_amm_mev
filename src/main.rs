@@ -71,6 +71,8 @@ pub const FOCUS_MINTS: &[&str] = &[
     WIF_MINT,
 ];
 
+/// Not using any of the FOCUS_MINT
+/// DEV can use this to specify mint stream
 #[derive(Debug, Clone, ClapParser)]
 #[clap(author, version, about)]
 struct Args {
@@ -145,7 +147,6 @@ impl Args {
     }
 }
 
-// ─── transaction shape ───────────────────────────────────────────────────────
 
 #[derive(Clone, Debug)]
 pub struct ParsedConfirmedTransactionWithStatusMeta {
@@ -186,7 +187,6 @@ pub struct ParsedTransactionStatusMeta {
     pub compute_units_consumed: Option<u64>,
 }
 
-// ─── main ────────────────────────────────────────────────────────────────────
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
